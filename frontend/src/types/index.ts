@@ -8,8 +8,6 @@ export interface Student {
   promotion: string
 }
 
-export type BackendStatus = 'checking' | 'online' | 'offline'
-
 export interface Grade {
   matiere: string
   note: number

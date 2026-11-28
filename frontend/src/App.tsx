@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Clock, FileText, GraduationCap, Home, Layers, RefreshCw, RotateCcw } from 'lucide-react'
 import HomePage from './components/Home/HomePage'
 import { useReportState } from './hooks/useReportState'
-import { BackendStatus, ReportData } from './types'
+import { ReportData } from './types'
 import ControlPanel from './components/ControlPanel/ControlPanel'
 import TranscriptView from './components/Transcript/TranscriptView'
 import LogConsole from './components/LogConsole/LogConsole'
@@ -10,23 +10,10 @@ import LogConsole from './components/LogConsole/LogConsole'
 function Header({
   onResetDecorators,
   onGoHome,
-  backendStatus,
 }: {
   onResetDecorators: () => void
   onGoHome: () => void
-  backendStatus: BackendStatus
 }) {
-  const statusLabel = {
-    checking: 'Vérification…',
-    online: 'En ligne',
-    offline: 'Indisponible',
-  }[backendStatus]
-  const statusColor = {
-    checking: 'bg-amber-400',
-    online: 'bg-emerald-500',
-    offline: 'bg-rose-500',
-  }[backendStatus]
-
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-screen-xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
@@ -64,11 +51,6 @@ function Header({
             <Home aria-hidden="true" className="h-4 w-4" />
             Accueil
           </button>
-          <div role="status" aria-live="polite" className="flex items-center gap-2 whitespace-nowrap font-mono text-xs text-slate-500">
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${statusColor}`} />
-            <span>Backend PHP 8</span>
-            <span>{statusLabel}</span>
-          </div>
         </div>
       </div>
     </header>
@@ -209,7 +191,6 @@ export default function App() {
     reportData,
     isLoading,
     isLoadingStudents,
-    backendStatus,
     error,
     retryLoadStudents,
     handleSubmit,
@@ -239,7 +220,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
 
-      <Header onResetDecorators={resetDecorators} backendStatus={backendStatus} onGoHome={()=> setPage('home')} />
+      <Header onResetDecorators={resetDecorators} onGoHome={() => setPage('home')} />
 
 
       {/* ── Grille principale — 35 % / 65 % ─────────────────────────────── */}
