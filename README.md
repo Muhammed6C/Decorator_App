@@ -130,7 +130,7 @@ Le frontend charge les étudiants et les relevés depuis l'API PHP, qui lit les 
 cd backend
 composer install
 composer db:init
-php -S localhost:8000 -t public
+php -S 127.0.0.1:8000 -t public public/index.php
 ```
 
 `composer db:init` crée les tables `promotions`, `students`, `courses` et `grades`, puis insère les quatre étudiants de démonstration et leurs notes. L'API expose `GET /api/students` et `POST /api/report`. Le classement backend est calculé à partir des étudiants réellement présents dans la promotion.

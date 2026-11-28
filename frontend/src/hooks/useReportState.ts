@@ -3,6 +3,12 @@ import { fetchReport, fetchStudents } from '../services/reportService'
 import { DecoratorKey, DecoratorState, ReportData, Student } from '../types'
 
 const DECORATOR_KEYS: DecoratorKey[] = ['mention', 'classement', 'cache', 'logging']
+const INITIAL_DECORATORS: DecoratorState = {
+  mention: false,
+  classement: false,
+  cache: false,
+  logging: false,
+}
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Une erreur inattendue est survenue.'
@@ -11,12 +17,7 @@ function getErrorMessage(error: unknown): string {
 export function useReportState() {
   const [students, setStudents] = useState<Student[]>([])
   const [selectedStudentId, setSelectedStudentId] = useState(0)
-  const [decorators, setDecorators] = useState<DecoratorState>({
-    mention: false,
-    classement: false,
-    cache: false,
-    logging: false,
-  })
+  const [decorators, setDecorators] = useState<DecoratorState>(INITIAL_DECORATORS)
   const [isLoadingStudents, setIsLoadingStudents] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [reportData, setReportData] = useState<ReportData | null>(null)
@@ -68,6 +69,10 @@ export function useReportState() {
     setDecorators(previous => ({ ...previous, [key]: !previous[key] }))
   }
 
+  const resetDecorators = () => {
+    setDecorators(INITIAL_DECORATORS)
+  }
+
   const handleSubmit = async () => {
     if (!students.some(student => student.id === selectedStudentId)) {
       setError('Veuillez sélectionner un étudiant valide.')
@@ -94,6 +99,7 @@ export function useReportState() {
     handleStudentChange,
     decorators,
     toggleDecorator,
+    resetDecorators,
     reportData,
     isLoading,
     isLoadingStudents,
