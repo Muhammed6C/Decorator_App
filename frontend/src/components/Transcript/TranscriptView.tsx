@@ -46,7 +46,7 @@ export default function TranscriptView({ data }: TranscriptViewProps) {
               Servi depuis le cache
             </div>
           )}
-          <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+          <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
             <img
               src="/images/student-mention-facets.png"
               alt={
