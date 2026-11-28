@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Clock, FileText, GraduationCap, Home, Layers, RefreshCw, RotateCcw } from 'lucide-react'
+import { Clock, FileText, Home, Layers, RefreshCw, RotateCcw } from 'lucide-react'
 import HomePage from './components/Home/HomePage'
 import { useReportState } from './hooks/useReportState'
 import { ReportData } from './types'
@@ -18,8 +18,12 @@ function Header({
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-screen-xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-600 p-2.5 text-white">
-            <GraduationCap aria-hidden="true" className="h-5 w-5" />
+          <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <img
+              src="/images/decornoteImg.jpeg"
+              alt="Logo DecorNotes"
+              className="absolute inset-0 h-full w-full max-w-none scale-[2.7] object-cover"
+            />
           </div>
           <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500">
