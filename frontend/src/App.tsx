@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Clock, FileText, GraduationCap, Heart, Layers, RefreshCw } from 'lucide-react'
+import { Clock, FileText, GraduationCap, Heart, Home, Layers, RefreshCw } from 'lucide-react'
+import HomePage from './components/Home/HomePage'
 import { useReportState } from './hooks/useReportState'
 import { ReportData } from './types'
 import ControlPanel from './components/ControlPanel/ControlPanel'
@@ -149,6 +150,7 @@ export default function App() {
    * sans toucher aux données canoniques du reportData.
    */
   const [clearedLogs, setClearedLogs] = useState(false)
+  const [page, setPage] = useState<'home' | 'app'>('home')
 
   // Réinitialise l'état "effacé" lors d'une nouvelle requête
   const handleSubmitWithReset = async () => {
@@ -161,7 +163,9 @@ export default function App() {
       ? []
       : reportData.logs
     : undefined
-
+   if (page === 'home') {
+  return <HomePage onStart={() => setPage('app')} />
+}
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
       {/* ── En-tête ─────────────────────────────────────────────────────── */}
@@ -198,18 +202,30 @@ export default function App() {
               </div>
             </div>
           </div>
+          <div className="flex flex-shrink-0 items-center gap-3">
+  <button
+    type="button"
+    onClick={() => setPage('home')}
+    className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-white"
+  >
+    <Home aria-hidden="true" className="h-4 w-4" />
+    Accueil
+  </button>
 
-          <div className="hidden flex-shrink-0 items-center gap-3 rounded-2xl border border-white/80 bg-white/65 px-4 py-3 shadow-sm sm:flex">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
-              <Heart aria-hidden="true" className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                Un suivi bienveillant
-              </p>
-              <p className="mt-0.5 text-sm font-semibold text-slate-700">Chaque parcours compte.</p>
-            </div>
-          </div>
+  <div className="hidden flex-shrink-0 items-center gap-3 rounded-2xl border border-white/80 bg-white/65 px-4 py-3 shadow-sm sm:flex">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
+      <Heart aria-hidden="true" className="h-5 w-5" />
+    </div>
+    <div>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        Un suivi bienveillant
+      </p>
+      <p className="mt-0.5 text-sm font-semibold text-slate-700">Chaque parcours compte.</p>
+    </div>
+  </div>
+</div>
+
+          
         </div>
       </header>
 
