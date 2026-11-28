@@ -143,7 +143,7 @@ npm install
 npm run dev
 ```
 
-L'interface est accessible sur `http://localhost:5173`. Le proxy Vite redirige automatiquement les appels `/api/*` vers `http://localhost:8000`.
+La landing page est accessible sur `http://localhost:5173/` et la démonstration sur `http://localhost:5173/demo-decorateurs`. Le proxy Vite redirige automatiquement les appels `/api/*` vers `http://localhost:8000`.
 
 ---
 

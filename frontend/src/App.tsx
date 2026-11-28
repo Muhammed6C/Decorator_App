@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Clock, FileText, GraduationCap, Home, Layers, RefreshCw, RotateCcw } from 'lucide-react'
 import HomePage from './components/Home/HomePage'
 import { useReportState } from './hooks/useReportState'
@@ -180,7 +180,43 @@ function EmptyState({
 // App — composant racine
 // ─────────────────────────────────────────────────────────────────────────────
 
+const DEMO_ROUTE = '/demo-decorateurs'
+type AppRoute = 'home' | 'demo'
+
+function getRouteFromPathname(pathname: string): AppRoute {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+  return normalizedPath === DEMO_ROUTE ? 'demo' : 'home'
+}
+
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(() =>
+    getRouteFromPathname(window.location.pathname)
+  )
+
+  useEffect(() => {
+    const handlePopState = () => setRoute(getRouteFromPathname(window.location.pathname))
+    window.addEventListener('popstate', handlePopState)
+
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  const navigate = (pathname: string) => {
+    if (window.location.pathname !== pathname) {
+      window.history.pushState({}, '', pathname)
+    }
+
+    setRoute(getRouteFromPathname(pathname))
+    window.scrollTo(0, 0)
+  }
+
+  if (route === 'home') {
+    return <HomePage onStart={() => navigate(DEMO_ROUTE)} />
+  }
+
+  return <DemoPage onGoHome={() => navigate('/')} />
+}
+
+function DemoPage({ onGoHome }: { onGoHome: () => void }) {
   const {
     students,
     selectedStudentId,
@@ -201,7 +237,6 @@ export default function App() {
    * sans toucher aux données canoniques du reportData.
    */
   const [clearedLogs, setClearedLogs] = useState(false)
-  const [page, setPage] = useState<'home' | 'app'>('home')
 
   // Réinitialise l'état "effacé" lors d'une nouvelle requête
   const handleSubmitWithReset = async () => {
@@ -214,13 +249,11 @@ export default function App() {
       ? []
       : reportData.logs
     : undefined
-   if (page === 'home') {
-      return <HomePage onStart={() => setPage('app')} />
-  }
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
 
-      <Header onResetDecorators={resetDecorators} onGoHome={() => setPage('home')} />
+      <Header onResetDecorators={resetDecorators} onGoHome={onGoHome} />
 
 
       {/* ── Grille principale — 35 % / 65 % ─────────────────────────────── */}
