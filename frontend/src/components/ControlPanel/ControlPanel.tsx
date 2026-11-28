@@ -90,6 +90,8 @@ export default function ControlPanel({
   isLoading,
   isLoadingStudents,
 }: ControlPanelProps) {
+  const activeDecoratorCount = DECORATOR_ITEMS.filter(({ key }) => decorators[key]).length
+
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
       {/* En-tête du panneau */}
@@ -141,7 +143,13 @@ export default function ControlPanel({
 
         {/* Liste des décorateurs */}
         <div className="space-y-1">
-          <p className="text-xs font-medium text-slate-500 mb-3">Couches de traitement</p>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-xs font-medium text-slate-500">Couches de traitement</p>
+            <p aria-live="polite" className="font-mono text-xs text-slate-400">
+              {activeDecoratorCount} / {DECORATOR_ITEMS.length}{' '}
+              {activeDecoratorCount === 1 ? 'actif' : 'actifs'}
+            </p>
+          </div>
 
           <ul className="space-y-0.5">
             {DECORATOR_ITEMS.map(({ key, label, description, Icon }) => {

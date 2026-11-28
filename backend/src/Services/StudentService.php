@@ -19,7 +19,7 @@ class StudentService
     public function getAll(): array
     {
         $query = $this->connection->query(
-            'SELECT s.id, s.nom, s.prenom, p.nom AS promotion, p.annee
+            'SELECT s.id, s.nom, s.prenom, s.matricule, p.nom AS promotion, p.annee
              FROM students s
              INNER JOIN promotions p ON p.id = s.promotion_id
              ORDER BY s.id'
@@ -30,6 +30,7 @@ class StudentService
                 'id' => (int) $student['id'],
                 'nom' => $student['nom'],
                 'prenom' => $student['prenom'],
+                'matricule' => (string) $student['matricule'],
                 'promotion' => sprintf('%s — %d', $student['promotion'], $student['annee']),
             ],
             $query->fetchAll()

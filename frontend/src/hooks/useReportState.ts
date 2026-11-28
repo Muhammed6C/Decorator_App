@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchReport, fetchStudents } from '../services/reportService'
-import { DecoratorKey, DecoratorState, ReportData, Student } from '../types'
+import { BackendStatus, DecoratorKey, DecoratorState, ReportData, Student } from '../types'
 
 const DECORATOR_KEYS: DecoratorKey[] = ['mention', 'classement', 'cache', 'logging']
 const INITIAL_DECORATORS: DecoratorState = {
@@ -19,18 +19,21 @@ export function useReportState() {
   const [selectedStudentId, setSelectedStudentId] = useState(0)
   const [decorators, setDecorators] = useState<DecoratorState>(INITIAL_DECORATORS)
   const [isLoadingStudents, setIsLoadingStudents] = useState(true)
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>('checking')
   const [isLoading, setIsLoading] = useState(false)
   const [reportData, setReportData] = useState<ReportData | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const loadStudents = useCallback(async (signal?: AbortSignal) => {
     setIsLoadingStudents(true)
+    setBackendStatus('checking')
     setError(null)
 
     try {
       const loadedStudents = await fetchStudents(signal)
       if (signal?.aborted) return
 
+      setBackendStatus('online')
       setStudents(loadedStudents)
       if (loadedStudents.length > 0) {
         setSelectedStudentId(currentId =>
@@ -44,6 +47,7 @@ export function useReportState() {
       }
     } catch (loadError) {
       if (signal?.aborted) return
+      setBackendStatus('offline')
       setStudents([])
       setSelectedStudentId(0)
       setError(getErrorMessage(loadError))
@@ -85,8 +89,11 @@ export function useReportState() {
 
     try {
       const activeDecorators = DECORATOR_KEYS.filter(key => decorators[key])
-      setReportData(await fetchReport(selectedStudentId, activeDecorators))
+      const report = await fetchReport(selectedStudentId, activeDecorators)
+      setBackendStatus('online')
+      setReportData(report)
     } catch (requestError) {
+      setBackendStatus('offline')
       setError(getErrorMessage(requestError))
     } finally {
       setIsLoading(false)
@@ -103,6 +110,7 @@ export function useReportState() {
     reportData,
     isLoading,
     isLoadingStudents,
+    backendStatus,
     error,
     retryLoadStudents: () => loadStudents(),
     handleSubmit,

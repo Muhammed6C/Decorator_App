@@ -24,9 +24,7 @@ export default function TranscriptView({ data }: TranscriptViewProps) {
   const mentionFacetPosition = mention
     ? MENTION_FACET_POSITIONS[mention] ?? MENTION_FACET_POSITIONS.Passable
     : MENTION_FACET_POSITIONS.Passable
-  const promotionYear = student.promotion.match(/\b\d{4}\b/)?.[0] ?? '0000'
   const promotionLabel = student.promotion.replace(/\s*[—–-]\s*/, ' · ')
-  const matricule = `MAT-${promotionYear}-${String(student.id).padStart(3, '0')}`
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
@@ -37,7 +35,7 @@ export default function TranscriptView({ data }: TranscriptViewProps) {
             {student.prenom} {student.nom}
           </h3>
           <p className="text-sm text-slate-500">{promotionLabel}</p>
-          <p className="text-xs font-mono text-slate-400">{matricule}</p>
+          <p className="text-xs font-mono text-slate-400">{student.matricule}</p>
         </div>
 
         <div className="flex flex-shrink-0 items-center gap-3">
@@ -70,22 +68,22 @@ export default function TranscriptView({ data }: TranscriptViewProps) {
       <table className="w-full">
         <thead>
           <tr className="bg-slate-50 border-b border-slate-100">
-            <th className="text-left text-xs font-semibold uppercase tracking-wide text-slate-400 px-6 py-3">
+            <th className="text-left text-xs font-semibold uppercase tracking-wide text-slate-500 px-6 py-3">
               Matière
             </th>
-            <th className="text-center text-xs font-semibold uppercase tracking-wide text-slate-400 px-4 py-3 w-20">
+            <th className="text-center text-xs font-semibold uppercase tracking-wide text-slate-500 px-4 py-3 w-20">
               Coeff.
             </th>
-            <th className="text-right text-xs font-semibold uppercase tracking-wide text-slate-400 px-6 py-3 w-28">
+            <th className="text-right text-xs font-semibold uppercase tracking-wide text-slate-500 px-6 py-3 w-28">
               Note / 20
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-50">
+        <tbody className="divide-y divide-slate-100">
           {grades.map((g, i) => (
-            <tr key={i} className="hover:bg-slate-50/60 transition-colors">
+            <tr key={i} className="odd:bg-white even:bg-slate-50/40 hover:bg-slate-50/80 transition-colors">
               <td className="px-6 py-3 text-sm text-slate-700">{g.matiere}</td>
-              <td className="px-4 py-3 text-center font-mono text-xs text-slate-400">
+              <td className="px-4 py-3 text-center font-mono text-xs text-slate-500">
                 {g.coefficient}
               </td>
               <td className="px-6 py-3 text-right font-mono text-sm font-semibold text-slate-900">

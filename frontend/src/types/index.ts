@@ -4,8 +4,11 @@ export interface Student {
   id: number
   nom: string
   prenom: string
+  matricule: string
   promotion: string
 }
+
+export type BackendStatus = 'checking' | 'online' | 'offline'
 
 export interface Grade {
   matiere: string
