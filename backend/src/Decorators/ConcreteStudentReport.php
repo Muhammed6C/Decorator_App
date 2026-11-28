@@ -29,7 +29,7 @@ class ConcreteStudentReport implements StudentReportInterface
     public function getReport(int $studentId): array
     {
         $studentQuery = $this->connection->prepare(
-            'SELECT s.id, s.nom, s.prenom, p.nom AS promotion, p.annee
+            'SELECT s.id, s.nom, s.prenom, s.matricule, p.nom AS promotion, p.annee
              FROM students s
              INNER JOIN promotions p ON p.id = s.promotion_id
              WHERE s.id = :student_id'
@@ -64,6 +64,7 @@ class ConcreteStudentReport implements StudentReportInterface
                 'id' => (int) $student['id'],
                 'nom' => $student['nom'],
                 'prenom' => $student['prenom'],
+                'matricule' => (string) $student['matricule'],
                 'promotion' => sprintf('%s — %d', $student['promotion'], $student['annee']),
             ],
             'grades' => $grades,

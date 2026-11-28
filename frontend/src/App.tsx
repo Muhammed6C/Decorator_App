@@ -1,11 +1,79 @@
 import { useState } from 'react'
-import { Clock, FileText, GraduationCap, Heart, Home, Layers, RefreshCw } from 'lucide-react'
+import { Clock, FileText, GraduationCap, Home, Layers, RefreshCw, RotateCcw } from 'lucide-react'
 import HomePage from './components/Home/HomePage'
 import { useReportState } from './hooks/useReportState'
-import { ReportData } from './types'
+import { BackendStatus, ReportData } from './types'
 import ControlPanel from './components/ControlPanel/ControlPanel'
 import TranscriptView from './components/Transcript/TranscriptView'
 import LogConsole from './components/LogConsole/LogConsole'
+
+function Header({
+  onResetDecorators,
+  onGoHome,
+  backendStatus,
+}: {
+  onResetDecorators: () => void
+  onGoHome: () => void
+  backendStatus: BackendStatus
+}) {
+  const statusLabel = {
+    checking: 'Vérification…',
+    online: 'En ligne',
+    offline: 'Indisponible',
+  }[backendStatus]
+  const statusColor = {
+    checking: 'bg-amber-400',
+    online: 'bg-emerald-500',
+    offline: 'bg-rose-500',
+  }[backendStatus]
+
+  return (
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-screen-xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-600 p-2.5 text-white">
+            <GraduationCap aria-hidden="true" className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-slate-500">
+              UIDT · Génie Logiciel · Architecture Logicielle
+            </p>
+            <h1 className="font-sans text-xl font-bold tracking-tight text-slate-900">
+              Portail de consultation des relevés
+            </h1>
+            <p className="text-sm text-slate-600">
+              Exécution et composition dynamique des décorateurs sur le service de notes.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-shrink-0 items-center gap-4">
+          <button
+            type="button"
+            onClick={onResetDecorators}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          >
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
+            Réinitialiser
+          </button>
+                    <button
+            type="button"
+            onClick={onGoHome}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          >
+            <Home aria-hidden="true" className="h-4 w-4" />
+            Accueil
+          </button>
+          <div role="status" aria-live="polite" className="flex items-center gap-2 whitespace-nowrap font-mono text-xs text-slate-500">
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${statusColor}`} />
+            <span>Backend PHP 8</span>
+            <span>{statusLabel}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Barre de métriques d'exécution
@@ -137,9 +205,11 @@ export default function App() {
     handleStudentChange,
     decorators,
     toggleDecorator,
+    resetDecorators,
     reportData,
     isLoading,
     isLoadingStudents,
+    backendStatus,
     error,
     retryLoadStudents,
     handleSubmit,
@@ -164,70 +234,13 @@ export default function App() {
       : reportData.logs
     : undefined
    if (page === 'home') {
-  return <HomePage onStart={() => setPage('app')} />
-}
+      return <HomePage onStart={() => setPage('app')} />
+  }
   return (
     <div className="min-h-screen bg-slate-50 font-sans">
-      {/* ── En-tête ─────────────────────────────────────────────────────── */}
-      <header className="relative isolate overflow-hidden border-b border-indigo-100/80 bg-gradient-to-r from-white via-indigo-50/70 to-emerald-50/60 shadow-sm">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-400"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-indigo-200/30 blur-3xl"
-        />
-        <div className="relative mx-auto flex max-w-screen-xl items-center justify-between gap-6 px-4 py-4 sm:px-8 sm:py-5">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg shadow-indigo-200/70 ring-1 ring-white/80">
-              <GraduationCap aria-hidden="true" className="h-7 w-7" />
-            </div>
-            <div className="min-w-0">
-              <p className="mb-1.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-600">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Espace académique
-              </p>
-              <h1 className="text-lg font-semibold leading-tight tracking-tight text-slate-950 sm:text-xl">
-                Portail de consultation des relevés
-              </h1>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Un espace clair pour suivre les résultats et accompagner chaque progression.
-              </p>
-              <div className="mt-2.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-indigo-100/80 bg-white/70 px-2.5 py-1 text-[10px] font-medium text-slate-500">
-                <Layers aria-hidden="true" className="h-3 w-3 flex-shrink-0 text-indigo-400" />
-                <span className="truncate">
-                  Démonstration pédagogique <span aria-hidden="true">·</span> Design pattern Décorateur
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-shrink-0 items-center gap-3">
-  <button
-    type="button"
-    onClick={() => setPage('home')}
-    className="inline-flex items-center gap-2 rounded-xl border border-indigo-100 bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-white"
-  >
-    <Home aria-hidden="true" className="h-4 w-4" />
-    Accueil
-  </button>
 
-  <div className="hidden flex-shrink-0 items-center gap-3 rounded-2xl border border-white/80 bg-white/65 px-4 py-3 shadow-sm sm:flex">
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
-      <Heart aria-hidden="true" className="h-5 w-5" />
-    </div>
-    <div>
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-        Un suivi bienveillant
-      </p>
-      <p className="mt-0.5 text-sm font-semibold text-slate-700">Chaque parcours compte.</p>
-    </div>
-  </div>
-</div>
+      <Header onResetDecorators={resetDecorators} backendStatus={backendStatus} onGoHome={()=> setPage('home')} />
 
-          
-        </div>
-      </header>
 
       {/* ── Grille principale — 35 % / 65 % ─────────────────────────────── */}
       <main className="max-w-screen-xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-[7fr_13fr] gap-6 items-start">

@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Medal } from 'lucide-react'
+import { CheckCircle2, Medal } from 'lucide-react'
 import { ReportData } from '../../types'
 
 // ─── Props ─────────────────────────────────────────────────────────────────
@@ -7,63 +7,83 @@ interface TranscriptViewProps {
   data: ReportData
 }
 
-const MENTION_FACET_POSITIONS: Record<string, string> = {
-  Passable: '0% 0%',
-  'Assez Bien': '100% 0%',
-  Bien: '0% 100%',
-  'Très Bien': '100% 100%',
+const MENTION_FACET_POSITIONS: Record<string, { left: string; top: string }> = {
+  Passable: { left: '0%', top: '0%' },
+  'Assez Bien': { left: '-100%', top: '0%' },
+  Bien: { left: '0%', top: '-100%' },
+  'Très Bien': { left: '-100%', top: '-100%' },
 }
 
 // ─── Composant principal ───────────────────────────────────────────────────
 
 export default function TranscriptView({ data }: TranscriptViewProps) {
   const { student, grades, moyenne, mention, rang, taillePromotion, cacheHit } = data
-  const hasFooter = mention !== undefined || rang !== undefined
-  const mentionFacetPosition = mention ? MENTION_FACET_POSITIONS[mention] : undefined
+  const hasMention = mention !== undefined
+  const hasRanking = rang !== undefined && taillePromotion !== undefined
+  const hasFooter = hasMention || hasRanking
+  const mentionFacetPosition = mention
+    ? MENTION_FACET_POSITIONS[mention] ?? MENTION_FACET_POSITIONS.Passable
+    : MENTION_FACET_POSITIONS.Passable
+  const promotionLabel = student.promotion.replace(/\s*[—–-]\s*/, ' · ')
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
       {/* En-tête du relevé */}
-      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <BookOpen className="h-4 w-4 text-slate-400" />
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">
-              {student.prenom} {student.nom}
-            </h3>
-            <p className="text-xs text-slate-400">{student.promotion}</p>
-          </div>
+      <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold text-slate-900">
+            {student.prenom} {student.nom}
+          </h3>
+          <p className="text-sm text-slate-500">{promotionLabel}</p>
+          <p className="text-xs font-mono text-slate-400">{student.matricule}</p>
         </div>
 
-        {/* Indicateur cache hit */}
-        {cacheHit === true && (
-          <div className="flex items-center gap-1.5 text-xs text-emerald-600">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Servi depuis le cache
+        <div className="flex flex-shrink-0 items-center gap-3">
+          {/* Indicateur cache hit */}
+          {cacheHit === true && (
+            <div className="flex items-center gap-1.5 text-xs text-emerald-600">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Servi depuis le cache
+            </div>
+          )}
+          <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+            <img
+              src="/images/student-mention-facets.png"
+              alt={
+                mention === undefined
+                  ? `Portrait illustré de ${student.prenom} ${student.nom}`
+                  : `Personnage souriant, facette « ${mention} »`
+              }
+              className="absolute h-[200%] w-[200%] max-w-none object-cover object-top"
+              style={{
+                left: mentionFacetPosition.left,
+                top: mentionFacetPosition.top,
+              }}
+            />
           </div>
-        )}
+        </div>
       </div>
 
       {/* Tableau des notes */}
       <table className="w-full">
         <thead>
           <tr className="bg-slate-50 border-b border-slate-100">
-            <th className="text-left text-xs font-semibold uppercase tracking-wide text-slate-400 px-6 py-3">
+            <th className="text-left text-xs font-semibold uppercase tracking-wide text-slate-500 px-6 py-3">
               Matière
             </th>
-            <th className="text-center text-xs font-semibold uppercase tracking-wide text-slate-400 px-4 py-3 w-20">
+            <th className="text-center text-xs font-semibold uppercase tracking-wide text-slate-500 px-4 py-3 w-20">
               Coeff.
             </th>
-            <th className="text-right text-xs font-semibold uppercase tracking-wide text-slate-400 px-6 py-3 w-28">
+            <th className="text-right text-xs font-semibold uppercase tracking-wide text-slate-500 px-6 py-3 w-28">
               Note / 20
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-50">
+        <tbody className="divide-y divide-slate-100">
           {grades.map((g, i) => (
-            <tr key={i} className="hover:bg-slate-50/60 transition-colors">
+            <tr key={i} className="odd:bg-white even:bg-slate-50/40 hover:bg-slate-50/80 transition-colors">
               <td className="px-6 py-3 text-sm text-slate-700">{g.matiere}</td>
-              <td className="px-4 py-3 text-center font-mono text-xs text-slate-400">
+              <td className="px-4 py-3 text-center font-mono text-xs text-slate-500">
                 {g.coefficient}
               </td>
               <td className="px-6 py-3 text-right font-mono text-sm font-semibold text-slate-900">
@@ -87,41 +107,31 @@ export default function TranscriptView({ data }: TranscriptViewProps) {
 
       {/* Footer — Mention + Classement */}
       {hasFooter && (
-        <div className="px-6 py-3 border-t border-slate-100 bg-gradient-to-r from-indigo-50/40 via-white to-emerald-50/40 flex flex-wrap items-center gap-4">
-          {mention !== undefined && (
-            <div className="flex min-w-0 items-center gap-3">
-              {mentionFacetPosition && (
-                <div
-                  role="img"
-                  aria-label={`Personnage souriant, facette « ${mention} »`}
-                  className="h-20 w-20 flex-shrink-0 rounded-2xl border border-white bg-slate-50 shadow-sm ring-1 ring-indigo-100"
-                  style={{
-                    backgroundImage: "url('/images/student-mention-facets.png')",
-                    backgroundPosition: mentionFacetPosition,
-                    backgroundSize: '201% 201%',
-                  }}
-                />
-              )}
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-indigo-500" />
-                  <span className="text-xs text-slate-500">Mention</span>
-                </div>
-                <span className="mt-0.5 block text-sm font-semibold text-slate-900">
-                  {mention}
-                </span>
+        <div
+          className={`grid grid-cols-1 gap-3 border-t border-slate-200 bg-slate-50/80 px-6 py-4 ${
+            hasMention && hasRanking ? 'sm:grid-cols-2' : ''
+          }`}
+        >
+          {hasMention && (
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+              <div>
+                <p className="text-xs font-medium text-slate-500">Mention</p>
+                <p className="mt-1 text-base font-semibold text-slate-900">{mention}</p>
               </div>
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-indigo-500" />
             </div>
           )}
 
-          {rang !== undefined && taillePromotion !== undefined && (
-            <div className="ml-auto flex flex-shrink-0 items-center gap-2">
-              <Medal className="h-4 w-4 text-slate-400" />
-              <span className="text-xs text-slate-500">Rang promotion</span>
-              <span className="font-mono text-sm font-semibold text-slate-900">
-                {rang}
-                <span className="font-normal text-slate-400"> / {taillePromotion}</span>
-              </span>
+          {hasRanking && (
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+              <div>
+                <p className="text-xs font-medium text-slate-500">Classement promotion</p>
+                <p className="mt-1 font-mono text-base font-semibold text-slate-900">
+                  {rang}
+                  <span className="font-normal text-slate-400"> / {taillePromotion}</span>
+                </p>
+              </div>
+              <Medal aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-slate-400" />
             </div>
           )}
         </div>

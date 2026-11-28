@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS students (
     nom TEXT NOT NULL,
     prenom TEXT NOT NULL,
     promotion_id INTEGER NOT NULL,
+    matricule TEXT NOT NULL UNIQUE,
     FOREIGN KEY (promotion_id) REFERENCES promotions (id)
 );
 
@@ -32,17 +33,18 @@ CREATE TABLE IF NOT EXISTS grades (
 );
 
 CREATE INDEX IF NOT EXISTS idx_students_promotion ON students (promotion_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_students_matricule ON students (matricule);
 CREATE INDEX IF NOT EXISTS idx_grades_student ON grades (student_id);
 CREATE INDEX IF NOT EXISTS idx_grades_course ON grades (course_id);
 
 INSERT OR IGNORE INTO promotions (id, nom, annee) VALUES
     (1, 'L3 Informatique', 2024);
 
-INSERT OR IGNORE INTO students (id, nom, prenom, promotion_id) VALUES
-    (1, 'Ndiaye', 'Fatou', 1),
-    (2, 'Diop', 'Amadou', 1),
-    (3, 'Fall', 'Awa', 1),
-    (4, 'Sarr', 'Moussa', 1);
+INSERT OR IGNORE INTO students (id, nom, prenom, promotion_id, matricule) VALUES
+    (1, 'Ndiaye', 'Fatou', 1, 'MAT-2024-089'),
+    (2, 'Diop', 'Amadou', 1, 'MAT-2024-104'),
+    (3, 'Fall', 'Awa', 1, 'MAT-2024-127'),
+    (4, 'Sarr', 'Moussa', 1, 'MAT-2024-153');
 
 INSERT OR IGNORE INTO courses (id, intitule, coefficient) VALUES
     (1, 'Algorithmique avancée', 4),

@@ -65,7 +65,7 @@ backend/
 ├── config/
 │   └── database.php                  ← Paramètres PDO (SQLite / MySQL, variables d'env)
 ├── database/
-│   ├── schema.sql                    ← Script de création des tables et insertion des fixtures
+│   ├── schema.sql                    ← Tables, matricules et données de démonstration
 │   ├── initialize.php                ← Initialise le fichier SQLite depuis le schéma
 │   └── database.sqlite               ← Fichier SQLite (généré, ignoré par git en prod)
 ├── cache/                            ← Stockage fichier du CacheDecorator (.gitignore + .gitkeep)
@@ -130,10 +130,10 @@ Le frontend charge les étudiants et les relevés depuis l'API PHP, qui lit les 
 cd backend
 composer install
 composer db:init
-php -S localhost:8000 -t public
+composer start
 ```
 
-`composer db:init` crée les tables `promotions`, `students`, `courses` et `grades`, puis insère les quatre étudiants de démonstration et leurs notes. L'API expose `GET /api/students` et `POST /api/report`. Le classement backend est calculé à partir des étudiants réellement présents dans la promotion.
+`composer db:init` crée ou met à jour les tables `promotions`, `students`, `courses` et `grades`, puis insère les quatre étudiants de démonstration, leurs matricules et leurs notes. L'API expose `GET /api/students` et `POST /api/report`. Le classement backend est calculé à partir des étudiants réellement présents dans la promotion.
 
 ### Frontend
 
