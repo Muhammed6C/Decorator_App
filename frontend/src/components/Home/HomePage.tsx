@@ -353,12 +353,6 @@ export default function HomePage({ onStart }: HomePageProps) {
 
       <footer className={styles.foot}>
         <span>Projet académique, cours de Patrons de conception</span>
-        <ul>
-          <li>React 18</li>
-          <li>TypeScript</li>
-          <li>PHP 8</li>
-          <li>SQLite</li>
-        </ul>
       </footer>
     </div>
   );
