@@ -32,6 +32,9 @@
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   color: var(--muted);
   font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -39,10 +42,20 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 22px;
+  height: 2px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: var(--violet);
+  content: "";
 }
 
 .title {
-  margin: 16px 0;
+  margin: 14px 0 18px;
   font-size: clamp(3rem, 4.4vw, 3.75rem);
   line-height: 1.05;
   font-weight: 800;
@@ -52,18 +65,18 @@
 
 .lead {
   margin: 0 0 14px;
-  max-width: 30em;
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-  line-height: 1.45;
+  max-width: 24ch;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  line-height: 1.35;
   font-weight: 600;
 }
 
 .sub {
-  margin: 0 0 28px;
-  max-width: 34em;
+  margin: 0 0 24px;
+  max-width: 38em;
   color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.65;
 }
 
 .actions {
@@ -153,14 +166,6 @@
   max-height: 72svh;
   object-fit: contain;
   filter: drop-shadow(0 18px 26px rgb(15 23 42 / 12%));
-}
-
-.heroVisualCaption {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  text-align: center;
 }
 
 /* ---------- Section 2 : relevé de notes ---------- */

@@ -111,17 +111,16 @@ export default function HomePage({ onStart }: HomePageProps) {
       {/* ---------------- Section 1 : présentation ---------------- */}
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
-          <p className={styles.eyebrow}>PATRON DE CONCEPTION STRUCTUREL · PHP 8 &amp; REACT</p>
+          <p className={styles.eyebrow}>PATRON DE CONCEPTION · DÉCORATEUR</p>
           <h1 id="home-title" className={styles.title}>
             DecorNotes
           </h1>
           <p className={styles.lead}>
-            Empilez dynamiquement des comportements métiers et techniques autour d'un relevé de
-            notes à l'exécution (Runtime).
+            Composez le relevé, couche après couche.
           </p>
           <p className={styles.sub}>
-            Le composant de base reste intact. Chaque décorateur l'enveloppe pour enrichir sa réponse
-            à la volée.
+            Ajoutez moyenne, classement, cache ou journalisation sans modifier le service de notes de
+            base.
           </p>
           <div className={styles.actions}>
             <button
@@ -147,9 +146,6 @@ export default function HomePage({ onStart }: HomePageProps) {
             width={1458}
             height={1035}
           />
-          <figcaption className={styles.heroVisualCaption}>
-            Une base, enrichie par des couches métiers.
-          </figcaption>
         </figure>
       </section>
 
