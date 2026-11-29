@@ -198,7 +198,7 @@ export default function HomePage({ onStart }: HomePageProps) {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
           <h1 id="home-title" className={styles.title}>
-            Decorator_App
+            DecorNotes
           </h1>
           <p className={styles.lead}>
             Un relevé de notes qui s'enrichit couche après couche, comme un café qu'on compose à la
