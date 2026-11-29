@@ -3,6 +3,7 @@ import {
   Award,
   ArrowRight,
   BarChart3,
+  Layers,
   Play,
   Terminal,
   Zap,
@@ -40,6 +41,13 @@ const FEATURES = [
   { key: "classement", icon: BarChart3, title: "Classement", cls: "ClassementDecorator", text: "Compare l'étudiant à toute la promotion pour donner son rang." },
   { key: "cache", icon: Zap, title: "Cache", cls: "CacheDecorator", text: "Garde le résultat en mémoire : le relevé revient en quelques millisecondes." },
   { key: "logging", icon: Terminal, title: "Journalisation", cls: "LoggingDecorator", text: "Chronomètre chaque appel et garde une trace de ce qui s'est passé." },
+] as const;
+
+const BRIDGE_ITEMS = [
+  { icon: Award, title: "Mention & Moyenne", detail: "Calcul métier" },
+  { icon: BarChart3, title: "Classement Promotion", detail: "Comparaison dynamique" },
+  { icon: Zap, title: "Mise en Cache", detail: "Optimisation 2.00s → 0.001s" },
+  { icon: Terminal, title: "Journalisation (Logs)", detail: "Traçage d'exécution" },
 ] as const;
 
 /* Ordre d'empilement, de l'extérieur vers l'intérieur (comme dans le backend) */
@@ -118,8 +126,9 @@ export default function HomePage({ onStart }: HomePageProps) {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
           <p className={styles.eyebrow}>DÉMONSTRATION INTERACTIVE</p>
-          <h1 id="home-title" className={styles.title}>
-            DecorNotes
+          <h1 id="home-title" className={styles.title} aria-label="DecorNotes">
+            <span>Decor</span>
+            <span className={styles.titleAccent}>Notes</span>
           </h1>
           <p className={styles.lead}>
             Composez le relevé, couche après couche.
@@ -138,13 +147,37 @@ export default function HomePage({ onStart }: HomePageProps) {
               Tester l'empilement en direct
             </button>
             <a className={styles.secondary} href="#couches">
-              Explorer les couches
               <ArrowRight aria-hidden="true" size={16} />
+              Explorer les couches
             </a>
           </div>
+
+          <section className={styles.bridge} aria-labelledby="bridge-title">
+            <h2 id="bridge-title" className={styles.bridgeHeading}>
+              DE L'ANALOGIE AU CODE MÉTIER
+            </h2>
+            <ul className={styles.bridgeGrid}>
+              {BRIDGE_ITEMS.map(({ icon: Icon, title, detail }) => (
+                <li key={title} className={styles.bridgeItem}>
+                  <span className={styles.bridgeIcon}>
+                    <Icon aria-hidden="true" size={16} />
+                  </span>
+                  <span className={styles.bridgeCopy}>
+                    <strong>{title}</strong>
+                    <small>{detail}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
 
         <figure className={styles.heroVisual}>
+          <div className={styles.visualAccent} aria-hidden="true">
+            <Layers size={17} />
+            <span />
+            <span />
+          </div>
           <img
             className={styles.heroImage}
             src="/images/imageHero.png"
