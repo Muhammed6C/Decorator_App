@@ -15,12 +15,43 @@
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+.glassHeader {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid rgb(226 232 240 / 78%);
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+}
+
+.headerInner {
+  display: flex;
+  max-width: 1280px;
+  min-height: 68px;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.headerTitle {
+  margin: 0;
+  padding-left: 13px;
+  border-left: 2px solid var(--violet);
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
 /* ---------- Section 1 : présentation ---------- */
 .hero {
   max-width: 1280px;
   margin: 0 auto;
   padding: 40px 32px;
-  min-height: 100svh;
+  min-height: calc(100svh - 68px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(32px, 5vw, 72px);
@@ -488,6 +519,14 @@
 }
 
 @media (max-width: 600px) {
+  .headerInner {
+    min-height: 60px;
+    padding: 0 18px;
+  }
+  .headerTitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+  }
   .hero {
     padding: 36px 18px;
   }

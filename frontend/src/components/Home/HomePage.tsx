@@ -108,10 +108,16 @@ export default function HomePage({ onStart }: HomePageProps) {
 
   return (
     <div className={styles.page}>
+      <header className={styles.glassHeader}>
+        <div className={styles.headerInner}>
+          <p className={styles.headerTitle}>PROJET PATRON DE CONCEPTION · DÉCORATOR</p>
+        </div>
+      </header>
+
       {/* ---------------- Section 1 : présentation ---------------- */}
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
-          <p className={styles.eyebrow}>PATRON DE CONCEPTION · DÉCORATEUR</p>
+          <p className={styles.eyebrow}>DÉMONSTRATION INTERACTIVE</p>
           <h1 id="home-title" className={styles.title}>
             DecorNotes
           </h1>
