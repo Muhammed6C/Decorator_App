@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { Award, BarChart3, Terminal, Zap } from "lucide-react";
+import {
+  Award,
+  ArrowRight,
+  BarChart3,
+  Play,
+  Terminal,
+  Zap,
+} from "lucide-react";
 import styles from "./HomePage.module.css";
 
 type LayerKey = "mention" | "classement" | "cache" | "logging";
@@ -22,10 +29,10 @@ const COURSES = [
 ];
 
 const LAYERS: { key: LayerKey; title: string; desc: string }[] = [
-  { key: "mention", title: "Calcul de la mention", desc: "Moyenne générale et appréciation" },
-  { key: "classement", title: "Classement promotion", desc: "Position parmi les autres étudiants" },
-  { key: "cache", title: "Mise en cache", desc: "Résultat gardé en mémoire un moment" },
-  { key: "logging", title: "Journalisation", desc: "Trace des appels et temps d'exécution" },
+  { key: "mention", title: "Mention", desc: "Moyenne générale et appréciation" },
+  { key: "classement", title: "Classement", desc: "Position parmi les autres étudiants" },
+  { key: "cache", title: "Cache", desc: "Résultat gardé en mémoire un moment" },
+  { key: "logging", title: "Logging", desc: "Trace des appels et temps d'exécution" },
 ];
 
 const FEATURES = [
@@ -49,100 +56,6 @@ const NEST_LABELS: Record<NestKey, string> = {
 const fmt = (n: number) => n.toFixed(2).replace(".", ",");
 const mentionOf = (avg: number) =>
   avg >= 16 ? "Très bien" : avg >= 14 ? "Bien" : avg >= 12 ? "Assez bien" : avg >= 10 ? "Passable" : "Ajourné";
-
-/* ------------------------------------------------------------------ */
-/* Illustration : le café et ses ajouts (analogie du Décorateur)       */
-/* ------------------------------------------------------------------ */
-function CoffeeIllustration() {
-  const labels = [
-    { name: "Chantilly", note: "+ 300 FCFA", y: 120, by: 170 },
-    { name: "Sucre", note: "+ 200 FCFA", y: 190, by: 225 },
-    { name: "Lait", note: "+ 300 FCFA", y: 260, by: 255 },
-    { name: "Café", note: "1 000 FCFA", y: 330, by: 316 },
-  ];
-  const body = "M88 172 H292 L272 300 Q265 335 228 335 H152 Q115 335 108 300 Z";
-
-  return (
-    <svg
-      viewBox="0 0 560 400"
-      role="img"
-      aria-label="Une tasse de café composée de couches : café, lait, sucre et chantilly, chacune ajoutant un prix"
-      className={styles.coffee}
-      fontFamily="inherit"
-    >
-      {labels.map((l) => (
-        <g key={l.name}>
-          <path
-            d={`M196 ${l.y} H236 L322 ${l.by}`}
-            fill="none"
-            stroke="#b9b0e0"
-            strokeWidth="1.5"
-          />
-          <circle cx="322" cy={l.by} r="4" fill="#5b3fd9" />
-          <text x="186" y={l.y - 2} textAnchor="end" fontSize="17" fontWeight="700" fill="#1f1b3a">
-            {l.name}
-          </text>
-          <text x="186" y={l.y + 16} textAnchor="end" fontSize="13" fill="#6b6786">
-            {l.note}
-          </text>
-        </g>
-      ))}
-
-      <g transform="translate(200 20)">
-        {/* vapeur */}
-        <g fill="none" stroke="#b9b0e0" strokeWidth="4" strokeLinecap="round" opacity="0.7">
-          <path d="M150 100 q-12 -16 0 -32 t0 -32" />
-          <path d="M190 96 q-12 -16 0 -32 t0 -32" />
-          <path d="M230 100 q-12 -16 0 -32 t0 -32" />
-        </g>
-
-        {/* soucoupe */}
-        <ellipse cx="190" cy="338" rx="150" ry="20" fill="#e6defc" stroke="#3b2a8f" strokeWidth="3" />
-
-        {/* anse */}
-        <path
-          d="M288 196 C352 190 354 282 278 282"
-          fill="none"
-          stroke="#3b2a8f"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-
-        {/* couches dans la tasse */}
-        <defs>
-          <clipPath id="cupClip">
-            <path d={body} />
-          </clipPath>
-        </defs>
-        <g clipPath="url(#cupClip)">
-          <rect x="60" y="252" width="260" height="90" fill="#4a2c1a" />
-          <rect x="60" y="218" width="260" height="34" fill="#e0bd92" />
-          <rect x="60" y="192" width="260" height="26" fill="#f3dcae" />
-          <rect x="60" y="165" width="260" height="27" fill="#fffaf0" />
-          <g fill="#fff9ec">
-            <circle cx="140" cy="205" r="2.5" />
-            <circle cx="175" cy="210" r="2" />
-            <circle cx="215" cy="203" r="2.5" />
-            <circle cx="248" cy="211" r="2" />
-          </g>
-        </g>
-
-        {/* chantilly qui dépasse du bord */}
-        <path
-          d="M92 174 C92 140 130 118 190 118 C250 118 288 140 288 174 Z"
-          fill="#fffaf0"
-          stroke="#3b2a8f"
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <path d="M128 152 Q190 128 252 152" fill="none" stroke="#eadfcb" strokeWidth="4" strokeLinecap="round" />
-
-        {/* contour de la tasse */}
-        <path d={body} fill="none" stroke="#3b2a8f" strokeWidth="4" strokeLinejoin="round" />
-      </g>
-    </svg>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Schéma des couches imbriquées                                        */
@@ -169,14 +82,15 @@ export default function HomePage({ onStart }: HomePageProps) {
     cache: false,
     logging: false,
   });
-
   const average = useMemo(() => {
     const total = COURSES.reduce((s, c) => s + c.grade * c.coef, 0);
     const coefs = COURSES.reduce((s, c) => s + c.coef, 0);
     return total / coefs;
   }, []);
 
-  const toggle = (key: LayerKey) => setActive((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggle = (key: LayerKey) => {
+    setActive((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const duration = active.cache ? 3 : 2013;
   const logs: string[] = [];
@@ -197,47 +111,50 @@ export default function HomePage({ onStart }: HomePageProps) {
       {/* ---------------- Section 1 : présentation ---------------- */}
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
+          <p className={styles.eyebrow}>PATRON DE CONCEPTION STRUCTUREL · PHP 8 &amp; REACT</p>
           <h1 id="home-title" className={styles.title}>
             DecorNotes
           </h1>
           <p className={styles.lead}>
-            Un relevé de notes qui s'enrichit couche après couche, comme un café qu'on compose à la
-            demande.
+            Empilez dynamiquement des comportements métiers et techniques autour d'un relevé de
+            notes à l'exécution (Runtime).
           </p>
-          <p className={styles.sub}>Démonstration du patron de conception Décorateur, en PHP et React.</p>
+          <p className={styles.sub}>
+            Le composant de base reste intact. Chaque décorateur l'enveloppe pour enrichir sa réponse
+            à la volée.
+          </p>
           <div className={styles.actions}>
-            <button type="button" className={styles.primary} onClick={onStart}>
-              Essayer l'application
+            <button
+              type="button"
+              className={styles.primary}
+              onClick={() => document.getElementById("test")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              <Play aria-hidden="true" size={16} />
+              Tester l'empilement en direct
             </button>
-            <a className={styles.secondary} href="#releve">
-              Voir le cas du relevé
+            <a className={styles.secondary} href="#couches">
+              Explorer les couches
+              <ArrowRight aria-hidden="true" size={16} />
             </a>
           </div>
-
-          <div className={styles.legend}>
-            <p>Quatre décorateurs à empiler sur le relevé</p>
-            <ul>
-              {FEATURES.map((f) => (
-                <li key={f.key} className={styles.pill} data-layer={f.key}>
-                  {f.title}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        <div className={styles.art}>
-          <CoffeeIllustration />
-          <div className={styles.artChips}>
-            <span className={styles.pill} data-layer="mention">Mention : Bien</span>
-            <span className={styles.pill} data-layer="classement">Rang 2 sur 4</span>
-            <span className={styles.pill} data-layer="cache">Cache actif</span>
-          </div>
-        </div>
+        <figure className={styles.heroVisual}>
+          <img
+            className={styles.heroImage}
+            src="/images/imageHero.png"
+            alt="Café illustrant une composition en couches : espresso, lait, chocolat et chantilly."
+            width={1458}
+            height={1035}
+          />
+          <figcaption className={styles.heroVisualCaption}>
+            Une base, enrichie par des couches métiers.
+          </figcaption>
+        </figure>
       </section>
 
       {/* ---------------- Section 2 : gestion du relevé ---------------- */}
-      <section id="releve" className={styles.section} aria-labelledby="releve-title">
+      <section id="couches" className={styles.section} aria-labelledby="releve-title">
         <div className={styles.sectionHead}>
           <h2 id="releve-title">La gestion des relevés de notes</h2>
           <p>
@@ -262,7 +179,7 @@ export default function HomePage({ onStart }: HomePageProps) {
           })}
         </div>
 
-        <div className={styles.lab}>
+        <div id="test" className={styles.lab}>
           {/* Colonne gauche : commandes + schéma */}
           <div className={styles.side}>
             <div className={styles.panel}>
@@ -349,6 +266,16 @@ export default function HomePage({ onStart }: HomePageProps) {
             )}
           </article>
         </div>
+
+        {onStart && (
+          <div className={styles.fullDemo}>
+            <p>Passer au relevé de notes connecté au backend.</p>
+            <button type="button" className={styles.fullDemoButton} onClick={onStart}>
+              Ouvrir le portail de consultation
+              <ArrowRight aria-hidden="true" size={16} />
+            </button>
+          </div>
+        )}
       </section>
 
       <footer className={styles.foot}>
