@@ -44,10 +44,10 @@ const FEATURES = [
 ] as const;
 
 const BRIDGE_ITEMS = [
-  { icon: Award, title: "Mention & Moyenne", detail: "Calcul métier" },
-  { icon: BarChart3, title: "Classement Promotion", detail: "Comparaison dynamique" },
-  { icon: Zap, title: "Mise en Cache", detail: "Optimisation 2.00s → 0.001s" },
-  { icon: Terminal, title: "Journalisation (Logs)", detail: "Traçage d'exécution" },
+  { icon: Award, title: "Mention & Moyenne" },
+  { icon: BarChart3, title: "Classement Promotion" },
+  { icon: Zap, title: "Mise en Cache" },
+  { icon: Terminal, title: "Journalisation (Logs)" },
 ] as const;
 
 /* Ordre d'empilement, de l'extérieur vers l'intérieur (comme dans le backend) */
@@ -130,12 +130,9 @@ export default function HomePage({ onStart }: HomePageProps) {
             <span>Decor</span>
             <span className={styles.titleAccent}>Notes</span>
           </h1>
-          <p className={styles.lead}>
-            Composez le relevé, couche après couche.
-          </p>
           <p className={styles.sub}>
-            Ajoutez moyenne, classement, cache ou journalisation sans modifier le service de notes de
-            base.
+            <span>Ajoutez moyenne, classement, cache ou journalisation</span>
+            <span>sans modifier le service de notes de base.</span>
           </p>
           <div className={styles.actions}>
             <button
@@ -157,14 +154,13 @@ export default function HomePage({ onStart }: HomePageProps) {
               DE L'ANALOGIE AU CODE MÉTIER
             </h2>
             <ul className={styles.bridgeGrid}>
-              {BRIDGE_ITEMS.map(({ icon: Icon, title, detail }) => (
+              {BRIDGE_ITEMS.map(({ icon: Icon, title }) => (
                 <li key={title} className={styles.bridgeItem}>
                   <span className={styles.bridgeIcon}>
                     <Icon aria-hidden="true" size={16} />
                   </span>
                   <span className={styles.bridgeCopy}>
                     <strong>{title}</strong>
-                    <small>{detail}</small>
                   </span>
                 </li>
               ))}

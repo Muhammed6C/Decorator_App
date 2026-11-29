@@ -113,24 +113,20 @@
   transform: rotate(-2.5deg);
 }
 
-.lead {
-  margin: 0 0 14px;
-  max-width: 24ch;
-  font-size: clamp(1.4rem, 2vw, 1.7rem);
-  line-height: 1.35;
-  font-weight: 600;
-}
-
 .sub {
   box-sizing: border-box;
-  width: 100%;
+  width: fit-content;
   margin: 0 0 24px;
-  max-width: 38em;
+  max-width: min(26rem, 35vw);
   padding-left: 14px;
   border-left: 2px solid rgb(79 70 229 / 55%);
   color: #64748b;
-  font-size: 0.98rem;
+  font-size: clamp(0.78rem, 0.98vw, 0.98rem);
   line-height: 1.65;
+}
+
+.sub span {
+  display: block;
 }
 
 .actions {
@@ -266,13 +262,13 @@
 }
 
 .bridge {
-  margin-top: 34px;
-  padding-top: 20px;
+  margin-top: 40px;
+  padding-top: 24px;
   border-top: 1px solid rgb(226 232 240 / 80%);
 }
 
 .bridgeHeading {
-  margin: 0 0 12px;
+  margin: 0 0 18px;
   color: #94a3b8;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.6875rem;
@@ -284,6 +280,7 @@
 .bridgeGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -292,10 +289,9 @@
 .bridgeItem {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  padding: 0 9px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
 }
 
 .bridgeItem + .bridgeItem {
@@ -310,31 +306,20 @@
   display: grid;
   width: 30px;
   height: 30px;
+  flex: 0 0 auto;
   place-items: center;
   border-radius: 9px;
   background: var(--violet-soft);
   color: var(--violet);
 }
 
-.bridgeCopy strong,
-.bridgeCopy small {
-  display: block;
-}
-
 .bridgeCopy strong {
+  display: block;
+  overflow-wrap: anywhere;
   color: #334155;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.bridgeCopy small {
-  margin-top: 3px;
-  color: #64748b;
-  font-size: 0.67rem;
   line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 /* ---------- Section 2 : relevé de notes ---------- */
@@ -671,9 +656,14 @@
   .title {
     font-size: clamp(3rem, 14vw, 3.75rem);
   }
+  .sub {
+    max-width: 100%;
+    padding-left: 10px;
+    font-size: 0.75rem;
+  }
   .bridgeGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 0;
+    gap: 20px 0;
   }
   .bridgeItem:nth-child(odd) {
     padding-left: 0;
