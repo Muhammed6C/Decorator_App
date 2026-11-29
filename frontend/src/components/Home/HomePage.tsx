@@ -55,10 +55,10 @@ const mentionOf = (avg: number) =>
 /* ------------------------------------------------------------------ */
 function CoffeeIllustration() {
   const labels = [
-    { name: "Chantilly", note: "+ 0,80 €", y: 120, by: 170 },
-    { name: "Sucre", note: "+ 0,20 €", y: 190, by: 225 },
-    { name: "Lait", note: "+ 0,50 €", y: 260, by: 255 },
-    { name: "Café", note: "2,00 €, composant de base", y: 330, by: 316 },
+    { name: "Chantilly", note: "+ 300 FCFA", y: 120, by: 170 },
+    { name: "Sucre", note: "+ 200 FCFA", y: 190, by: 225 },
+    { name: "Lait", note: "+ 300 FCFA", y: 260, by: 255 },
+    { name: "Café", note: "1 000 FCFA", y: 330, by: 316 },
   ];
   const body = "M88 172 H292 L272 300 Q265 335 228 335 H152 Q115 335 108 300 Z";
 
