@@ -41,7 +41,7 @@ class DatabaseConnection
 
             $directory = dirname($path);
             if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
-                throw new \RuntimeException(sprintf('Unable to create SQLite directory: %s', $directory));
+                throw new \RuntimeException(sprintf('Impossible de créer le répertoire SQLite : %s', $directory));
             }
 
             $this->connection = new PDO('sqlite:' . $path, null, null, $options);
@@ -67,7 +67,7 @@ class DatabaseConnection
             return;
         }
 
-        throw new \RuntimeException(sprintf('Unsupported database driver: %s', (string) $driver));
+        throw new \RuntimeException(sprintf('Pilote de base de données non pris en charge : %s', (string) $driver));
     }
 
     public static function getInstance(): self
