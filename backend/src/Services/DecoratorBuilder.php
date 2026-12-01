@@ -36,7 +36,7 @@ class DecoratorBuilder
                 'cache' => new CacheDecorator($base, $cacheScope),
                 'logging' => new LoggingDecorator($base),
                 default => throw new InvalidArgumentException(
-                    sprintf('Unknown report decorator: %s', (string) $decorator)
+                    sprintf('Décorateur de relevé inconnu : %s', (string) $decorator)
                 ),
             };
         }
