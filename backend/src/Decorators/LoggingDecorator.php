@@ -27,7 +27,7 @@ class LoggingDecorator extends AbstractStudentReportDecorator
                 sprintf('LoggingDecorator → interception de la requête pour l’étudiant #%d.', $studentId)
             ),
         ];
-        $report = $this->wrappee->getReport($studentId);
+        $report = $this->composantDecore->getReport($studentId);
         $executionTimeMs = (microtime(true) - $startedAt) * 1000;
         $logs = array_merge($logs, $report['logs'] ?? []);
         $logs[] = ExecutionLog::createEntry(

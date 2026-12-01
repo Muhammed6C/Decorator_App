@@ -19,7 +19,7 @@ class MentionDecorator extends AbstractStudentReportDecorator
 {
     public function getReport(int $studentId): array
     {
-        $report = $this->wrappee->getReport($studentId);
+        $report = $this->composantDecore->getReport($studentId);
         $grades = $report['grades'];
         $totalCoefficient = array_sum(array_column($grades, 'coefficient'));
 

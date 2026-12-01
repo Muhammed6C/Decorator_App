@@ -53,7 +53,7 @@ class CacheDecorator extends AbstractStudentReportDecorator
             'miss',
             sprintf('CacheDecorator → aucun résultat valide pour l’étudiant #%d; délégation en cours.', $studentId)
         );
-        $report = $this->wrappee->getReport($studentId);
+        $report = $this->composantDecore->getReport($studentId);
         $report['logs'] = array_merge([$cacheMiss], $report['logs'] ?? []);
         $report['cache_hit'] = false;
         $report = ExecutionLog::append(

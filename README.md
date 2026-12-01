@@ -100,7 +100,7 @@ Le pattern Décorateur permet d'ajouter dynamiquement des responsabilités à un
 |---|---|
 | `StudentReportInterface` | **Component Interface** — définit le contrat `getReport(int $studentId): array` que toutes les classes implémentent |
 | `ConcreteStudentReport` | **Concrete Component** — implémentation de base ; interroge la BDD et retourne les notes brutes |
-| `AbstractStudentReportDecorator` | **Base Decorator** — maintient une référence au composant décoré (`$wrappee`) et délègue l'appel ; garantit la transparence |
+| `AbstractStudentReportDecorator` | **Base Decorator** — maintient une référence au composant décoré (`$composantDecore`) et délègue l'appel ; garantit la transparence |
 | `MentionDecorator` | **Concrete Decorator** — calcule la moyenne et détermine la mention (TB / B / AB / P) avant de retourner le résultat enrichi |
 | `ClassementDecorator` | **Concrete Decorator** — interroge l'ensemble de la promotion pour injecter le rang de l'étudiant |
 | `CacheDecorator` | **Concrete Decorator** — intercepte l'appel, sert le cache si valide, sinon délègue et stocke le résultat |

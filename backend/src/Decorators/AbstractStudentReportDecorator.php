@@ -14,12 +14,12 @@ namespace App\Decorators;
  */
 abstract class AbstractStudentReportDecorator implements StudentReportInterface
 {
-    public function __construct(protected StudentReportInterface $wrappee)
+    public function __construct(protected StudentReportInterface $composantDecore)
     {
     }
 
-    public function getReport(int $studentId): array
+    public function getReport(int $identifiantEtudiant): array
     {
-        return $this->wrappee->getReport($studentId);
+        return $this->composantDecore->getReport($identifiantEtudiant);
     }
 }

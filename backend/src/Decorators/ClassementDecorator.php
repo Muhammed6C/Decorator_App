@@ -30,7 +30,7 @@ class ClassementDecorator extends AbstractStudentReportDecorator
 
     public function getReport(int $studentId): array
     {
-        $report = $this->wrappee->getReport($studentId);
+        $report = $this->composantDecore->getReport($studentId);
         $query = $this->connection->prepare(
             'SELECT s.id AS student_id,
                     SUM(g.note * c.coefficient) / SUM(c.coefficient) AS moyenne
