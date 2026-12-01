@@ -24,7 +24,7 @@ class MentionDecorator extends AbstractStudentReportDecorator
         $totalCoefficient = array_sum(array_column($grades, 'coefficient'));
 
         if ($totalCoefficient <= 0) {
-            throw new \RuntimeException(sprintf('Student %d has no graded courses.', $studentId));
+            throw new \RuntimeException(sprintf('L’étudiant %d ne possède aucune matière notée.', $studentId));
         }
 
         $weightedTotal = array_sum(array_map(
