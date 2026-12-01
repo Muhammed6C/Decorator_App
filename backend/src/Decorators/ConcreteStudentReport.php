@@ -38,7 +38,7 @@ class ConcreteStudentReport implements StudentReportInterface
         $student = $studentQuery->fetch();
 
         if ($student === false) {
-            throw new OutOfBoundsException(sprintf('Student %d was not found.', $studentId));
+            throw new OutOfBoundsException(sprintf('L’étudiant %d est introuvable.', $studentId));
         }
 
         $gradeQuery = $this->connection->prepare(
