@@ -51,7 +51,7 @@ class CacheDecorator extends AbstractStudentReportDecorator
 
         $cacheMiss = ExecutionLog::createEntry(
             'miss',
-            sprintf('CacheDecorator → aucun résultat valide pour l’étudiant #%d; délégation en cours.', $studentId)
+            sprintf('CacheDecorator → aucun résultat valide pour l’étudiant #%d ; délégation en cours.', $studentId)
         );
         $report = $this->composantDecore->getReport($studentId);
         $report['logs'] = array_merge([$cacheMiss], $report['logs'] ?? []);
@@ -59,7 +59,7 @@ class CacheDecorator extends AbstractStudentReportDecorator
         $report = ExecutionLog::append(
             $report,
             'stored',
-            sprintf('CacheDecorator → résultat enregistré en cache JSON (TTL : %d s).', self::TTL_SECONDS)
+            sprintf('CacheDecorator → résultat enregistré en cache JSON (durée de vie : %d s).', self::TTL_SECONDS)
         );
         $this->writeCache($cachePath, $report);
 
