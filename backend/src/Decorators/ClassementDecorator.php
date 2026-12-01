@@ -55,7 +55,7 @@ class ClassementDecorator extends AbstractStudentReportDecorator
         }
 
         if ($targetAverage === null) {
-            throw new RuntimeException(sprintf('Student %d has no grades to rank.', $studentId));
+            throw new RuntimeException(sprintf('L’étudiant %d n’a aucune note permettant de calculer son classement.', $studentId));
         }
 
         $report['rang'] = 1;
