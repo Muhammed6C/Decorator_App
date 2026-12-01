@@ -120,17 +120,17 @@ class CacheDecorator extends AbstractStudentReportDecorator
 
         $temporaryPath = tempnam($this->cacheDirectory, '.report-cache-');
         if ($temporaryPath === false) {
-            throw new \RuntimeException(sprintf('Unable to create cache file in: %s', $this->cacheDirectory));
+            throw new \RuntimeException(sprintf('Impossible de créer un fichier de cache dans : %s', $this->cacheDirectory));
         }
 
         if (file_put_contents($temporaryPath, $contents, LOCK_EX) === false) {
             unlink($temporaryPath);
-            throw new \RuntimeException(sprintf('Unable to write cache file: %s', $temporaryPath));
+            throw new \RuntimeException(sprintf('Impossible d’écrire le fichier de cache : %s', $temporaryPath));
         }
 
         if (!rename($temporaryPath, $cachePath)) {
             unlink($temporaryPath);
-            throw new \RuntimeException(sprintf('Unable to publish cache file: %s', $cachePath));
+            throw new \RuntimeException(sprintf('Impossible de mettre en place le fichier de cache : %s', $cachePath));
         }
     }
 }
