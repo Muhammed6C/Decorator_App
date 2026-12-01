@@ -80,7 +80,7 @@ class CacheDecorator extends AbstractStudentReportDecorator
 
         $contents = file_get_contents($cachePath);
         if ($contents === false) {
-            throw new \RuntimeException(sprintf('Unable to read cache file: %s', $cachePath));
+            throw new \RuntimeException(sprintf('Impossible de lire le fichier de cache : %s', $cachePath));
         }
 
         $entry = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
