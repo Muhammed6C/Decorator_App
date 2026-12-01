@@ -109,7 +109,7 @@ class CacheDecorator extends AbstractStudentReportDecorator
             && !mkdir($this->cacheDirectory, 0775, true)
             && !is_dir($this->cacheDirectory)
         ) {
-            throw new \RuntimeException(sprintf('Unable to create cache directory: %s', $this->cacheDirectory));
+            throw new \RuntimeException(sprintf('Impossible de créer le répertoire de cache : %s', $this->cacheDirectory));
         }
 
         unset($report['logs'], $report['execution_time_ms']);
