@@ -90,12 +90,12 @@ class CacheDecorator extends AbstractStudentReportDecorator
             || !is_int($entry['expires_at'])
             || !is_array($entry['report'])
         ) {
-            throw new \RuntimeException(sprintf('Invalid cache entry: %s', $cachePath));
+            throw new \RuntimeException(sprintf('Entrée de cache invalide : %s', $cachePath));
         }
 
         if ($entry['expires_at'] <= time()) {
             if (!unlink($cachePath) && is_file($cachePath)) {
-                throw new \RuntimeException(sprintf('Unable to remove expired cache file: %s', $cachePath));
+                throw new \RuntimeException(sprintf('Impossible de supprimer le fichier de cache expiré : %s', $cachePath));
             }
             return null;
         }
