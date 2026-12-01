@@ -35,7 +35,7 @@ final class ExecutionLog
     {
         $logDirectory = __DIR__ . '/../../logs';
         if (!is_dir($logDirectory) && !mkdir($logDirectory, 0775, true) && !is_dir($logDirectory)) {
-            throw new RuntimeException(sprintf('Unable to create log directory: %s', $logDirectory));
+            throw new RuntimeException(sprintf('Impossible de créer le répertoire des journaux : %s', $logDirectory));
         }
 
         $lines = [];
