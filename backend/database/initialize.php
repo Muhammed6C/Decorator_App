@@ -38,7 +38,7 @@ $schemaPath = __DIR__ . '/schema.sql';
 $schema = file_get_contents($schemaPath);
 
 if ($schema === false) {
-    throw new RuntimeException(sprintf('Unable to read database schema: %s', $schemaPath));
+    throw new RuntimeException(sprintf('Impossible de lire le schéma de la base de données : %s', $schemaPath));
 }
 
 $connection->exec($schema);
